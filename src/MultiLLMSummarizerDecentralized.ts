@@ -1,5 +1,5 @@
-import { Ollama } from "ollama";
 import fs from "fs/promises";
+import { Ollama } from "ollama";
 
 interface Summary {
   model: string;
@@ -12,7 +12,7 @@ class MultiLLMSummarizerDecentralized {
   private maxRounds: number;
 
   constructor(models: string[], maxRounds = 3) {
-    this.ollama = new Ollama({ host: "http://localhost:11434" });
+    this.ollama = new Ollama();
     this.models = models;
     this.maxRounds = maxRounds;
   }
@@ -27,6 +27,23 @@ class MultiLLMSummarizerDecentralized {
 
           const filePath = `./src/results/decentralized/generated-summary-${model}.txt`;
           await fs.writeFile(filePath, response.response, "utf-8");
+
+          const review = await this.judgeSummary(text, {
+            model,
+            summary: response.response,
+          });
+
+          const reviewFilePath = `./src/results/decentralized/review-${model}.txt`;
+
+          await fs.writeFile(reviewFilePath, review, "utf-8");
+
+          const afterReview = await this.ollama.generate({
+            model,
+            prompt: `Dado o texto original abaixo: \n${text}\n\nO resumo gerado por ${model} foi: \n${response.response}\n\nUm conjunto de críticas construtivas sobre o resumo são: \n${review}\n\nFaça um novo resumo do texto original, levando em consideração as críticas construtivas dadas. Forneça apenas o resumo do texto e nada mais.`,
+          });
+
+          const afterReviewFilePath = `./src/results/decentralized/after-review-${model}.txt`;
+          await fs.writeFile(afterReviewFilePath, afterReview.response, "utf-8");
 
           return { model, summary: response.response };
         } catch (error) {
@@ -132,6 +149,33 @@ class MultiLLMSummarizerDecentralized {
       return "Erro ao avaliar resumos";
     }
   }
+
+  async judgeSummary(originalText: string, summary: Summary): Promise<string> {
+    const prompt =
+      "Dado o texto inicial abaixo, junto com o resumo deste texto gerado, avalie o resumo gerado, dando como output uma crítica construtiva que sirva para indicar os pontos nos resumos que podem ser melhorados.\n\nORIGINAL:\n" +
+      originalText +
+      "\n" +
+        summary + '\n' +
+      "\nLembre-se de dar como output uma crítica construtiva que sirva para indicar os pontos nos resumos que podem ser melhorados.";
+
+    try {
+      const responses = await Promise.all(
+        this.models.map(async (model) => {
+          const { response } = await this.ollama.generate({ model, prompt });
+          return response;
+        }),
+      );
+
+      const filePath = `./src/results/decentralized/judgement-${summary.model}.txt`;
+      await fs.writeFile(filePath, responses.join("\n"), "utf-8");
+
+      return responses.join("\n\n");
+    } catch (error) {
+      console.error(`Erro ao avaliar resumo com ${summary.model}:`, error);
+      return "Erro ao avaliar resumo";  
+    }
+  }
+
 }
 
 export { MultiLLMSummarizerDecentralized };

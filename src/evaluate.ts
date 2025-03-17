@@ -3,9 +3,9 @@ import { loadTextFromFile } from "./loadText";
 import TextEvaluationMetrics from "./TextEvaluationMetrics";
 
 const generatedSummaryCentralizedPath =
-  "./src/results/centralized/generated-summary-llama3.1.txt";
+  "./src/results/centralized/after-review-llama3.1.txt";
 const generatedSummaryDecentralizedPath =
-  "./src/results/decentralized/generated-summary-llama3.1.txt";
+  "./src/results/decentralized/after-review-llama3.1.txt";
 const referenceSummaryPath = "./src/texts/reference-2.txt";
 
 const evaluateSummary = async (

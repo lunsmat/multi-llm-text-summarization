@@ -1,7 +1,8 @@
-O resumo gerado pelo modelo llama3.1 tem um level de confiança de 8/10, pois captura bem os principais pontos do texto inicial, como a localização do Brasil, suas belezas naturais, diversidade da população e influências culturais.
+**Melhor Resumo:** RESUMO de llama3.1
+**Level de Confiança: 8/10**
 
-No entanto, o resumo gerado pelo modelo llama2 é mais completo e detalhado, com uma estrutura de parágrafos que se assemelha ao texto inicial. Por isso, ele ganha um level de confiança de 9/10.
+O resumo gerado pela Llama 3.1 é o mais completo e detalhado em relação aos aspectos culturais, geográficos e históricos do Brasil. Ele destaca a diversidade etnica e cultural do país, bem como as belezas naturais que o caracterizam. Além disso, ele enfatiza a riqueza da culinária, música e festas populares, o que é um aspecto importante da cultura brasileira.
 
-O resumo gerado pelo modelo stablelm2 é o menos preciso dos três, pois omite alguns detalhes importantes, como a localização do país em relação à América do Sul e a importância das praias. Por isso, ele tem um level de confiança de 6/10.
+Os outros resumos gerados pelas LLMs 2 e stablelm2 têm pontos fortes, mas também apresentam alguns erros e lacunas. O resumo de llama2 é mais detalhado em relação às belezas naturais do Brasil, mas carece de esclarecimentos sobre a diversidade etnica e cultural. Já o resumo de stablelm2 é muito conciso e falta informações importantes sobre o contexto histórico e social do Brasil.
 
-Portanto, o nome da LLM que teve o melhor resumo é llama2, com um level de confiança de 9/10.
+Em geral, o resumo de llama3.1 é o mais completo e preciso em relação ao texto original, mas ainda há espaço para melhorias e ajustes.
